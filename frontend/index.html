@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05060a" />
+  <meta name="description" content="Chatbot developed by Agi Dev" />
+
+  <title>Chatbot · Agi Dev</title>
+
+  <!-- Inline SVG favicon (blue gradient circle) — no external file needed -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2360a5fa'/><stop offset='1' stop-color='%232563eb'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><circle cx='50' cy='50' r='22' fill='%23fff' opacity='.9'/><circle cx='50' cy='50' r='10' fill='%232563eb'/></svg>"
+  />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!--
+    Lucide Icons (CDN)
+    - Loaded with `defer` so it doesn't block HTML parsing.
+    - `script.js` also uses `defer`, so it runs AFTER Lucide is available.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.400.0/dist/umd/lucide.min.js" defer></script>
+
+  <!-- Chat logic (runs after Lucide thanks to `defer`) -->
+  <script src="assets/js/script.js" defer></script>
+</head>
+
+<body>
+  <!-- Main chat container -->
+  <div class="chat" role="application" aria-label="Chatbot">
+
+    <!-- ============================================================
+         HEADER
+         - Brand text
+         - Clear conversation button (trash icon)
+    ============================================================ -->
+    <header>
+      <div class="brand">
+        <div class="brand-text">
+          <h1>Chatbot - AI</h1>
+        </div>
+      </div>
+
+      <button
+        id="clear"
+        type="button"
+        aria-label="Clear conversation"
+        title="Clear conversation"
+      >
+        <i data-lucide="trash-2"></i>
+      </button>
+    </header>
+
+    <!-- ============================================================
+         MESSAGES AREA
+         - Holds the welcome screen (hidden after first message)
+         - New bubbles are appended here by script.js
+    ============================================================ -->
+    <div
+      id="messages"
+      role="log"
+      aria-live="polite"
+      aria-label="Conversation history"
+    >
+
+      <!-- ==========================================================
+           WELCOME SCREEN (initial state)
+           - Hero: bot icon + title + subtitle
+           - Suggestions: 4 clickable cards that auto-fill the input
+      ========================================================== -->
+      <div class="welcome" id="welcome">
+
+        <!-- Hero block -->
+        <div class="welcome-hero">
+          <div class="welcome-icon" aria-hidden="true">
+            <i data-lucide="bot"></i>
+          </div>
+          <h2>How can I help you today?</h2>
+          <p>Ask me anything — or start with one of the suggestions below.</p>
+        </div>
+
+        <!-- Suggestion cards -->
+        <div class="suggestions">
+
+          <button
+            type="button"
+            class="suggestion"
+            data-prompt="Explain a complex concept in simple words."
+          >
+            <i data-lucide="lightbulb"></i>
+            <div class="suggestion-text">
+              <strong>Explain concepts</strong>
+              <span>A difficult topic in simple words</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="suggestion"
+            data-prompt="Write a professional and friendly email."
+          >
+            <i data-lucide="pencil-line"></i>
+            <div class="suggestion-text">
+              <strong>Write texts</strong>
+              <span>Emails, messages, and scripts</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="suggestion"
+            data-prompt="Suggest creative ideas for a project."
+          >
+            <i data-lucide="sparkles"></i>
+            <div class="suggestion-text">
+              <strong>Generate ideas</strong>
+              <span>Creative brainstorming for projects</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="suggestion"
+            data-prompt="Summarize the following text into key points:"
+          >
+            <i data-lucide="file-text"></i>
+            <div class="suggestion-text">
+              <strong>Summarize content</strong>
+              <span>Long texts into key points</span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         COMPOSER
+         - Rounded pill with input + circular send button
+    ============================================================ -->
+    <form id="form" autocomplete="off">
+      <input
+        id="input"
+        type="text"
+        placeholder="Type your message..."
+        autocomplete="off"
+        aria-label="Message"
+        required
+      />
+      <button
+        id="send"
+        type="submit"
+        class="send-btn"
+        aria-label="Send message"
+        title="Send"
+      >
+        <i data-lucide="arrow-up"></i>
+      </button>
+    </form>
+
+  </div>
+</body>
+</html>
